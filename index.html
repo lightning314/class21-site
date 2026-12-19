@@ -1,109 +1,86 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>有爱21 · 班级官网</title>
 <style>
- body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#fff9f2;color:#16181f;display:flex;min-height:100vh;
-      align-items:center;justify-content:center;margin:0}
- .card{background:#fff;border-radius:24px;box-shadow:0 24px 60px -24px rgba(24,26,40,.35);padding:40px 34px;max-width:580px;width:92vw;text-align:center}
- h1{font-size:30px;margin:6px 0 2px}
- .big{font-size:52px}
- #tip{color:#6d7386;margin:10px 0 20px;min-height:24px}
- .btn{display:inline-block;padding:13px 26px;border-radius:999px;font-size:16px;font-weight:800;color:#fff;text-decoration:none;
-      background:linear-gradient(120deg,#ff6b6b,#ff9a5b);box-shadow:0 12px 28px -12px #ff6b6b;margin:6px 6px 0}
- .btn2{display:inline-block;margin-top:12px;margin-right:8px;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;
-       color:#16181f;text-decoration:none;background:#f1f2f6}
- .btn3{display:inline-block;margin-top:12px;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;color:#5b4a2a;
-       text-decoration:none;background:#fff3cd;border:1px solid #ffe1ad}
- #url{word-break:break-all;font-size:12.5px;color:#6d7386;margin-top:16px;background:#f7f8fb;padding:8px 12px;border-radius:12px}
- #upd{font-size:11.5px;color:#9aa0b0;margin-top:8px}
- #alt{margin-top:14px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%}
+body{color:#eaf2ff;background-color:#03050e;background-image:radial-gradient(120% 82% at 78% 14%,rgba(99,102,241,.30),transparent 60%),radial-gradient(96% 72% at 10% 88%,rgba(14,165,233,.18),transparent 62%),linear-gradient(180deg,#050b20,#03060f 55%,#01020a);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:hidden}
+#gx{position:fixed;inset:0;z-index:0;pointer-events:none}
+.neb{position:fixed;inset:0;z-index:0;pointer-events:none;filter:blur(70px);opacity:.45}
+.neb i{position:absolute;display:block;border-radius:50%;mix-blend-mode:screen}
+.neb i:nth-child(1){width:46vw;height:46vw;left:56%;top:-14%;background:radial-gradient(circle at 40% 40%,#0ea5e9,transparent 68%);animation:d1 44s ease-in-out infinite}
+.neb i:nth-child(2){width:38vw;height:38vw;left:-8%;top:44%;background:radial-gradient(circle at 50% 50%,#a78bfa,transparent 70%);animation:d2 56s ease-in-out infinite}
+.neb i:nth-child(3){width:32vw;height:32vw;left:36%;top:74%;background:radial-gradient(circle at 50% 50%,#22d3ee,transparent 70%);opacity:.7;animation:d3 49s ease-in-out infinite}
+@keyframes d1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-6vw,5vh) scale(1.12)}}
+@keyframes d2{0%,100%{transform:translate(0,0) scale(1.05)}50%{transform:translate(7vw,-6vh) scale(.92)}}
+@keyframes d3{0%,100%{transform:translate(0,0) scale(.95)}50%{transform:translate(5vw,-9vh) scale(1.16)}}
+.vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(125% 105% at 50% 38%,transparent 52%,rgba(0,0,0,.55))}
+main{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px}
+.brand{font-weight:800;letter-spacing:6px;font-size:15px;color:rgba(234,242,255,.72)}
+.brand em{font-style:normal;background:linear-gradient(90deg,#0ea5e9,#22d3ee,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{margin:10px 0 6px;font-size:clamp(40px,10vw,86px);font-weight:900;letter-spacing:6px;line-height:1;background:linear-gradient(118deg,#fff 8%,#7dd3fc 48%,#a78bfa 88%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px rgba(34,211,238,.30))}
+.slogan{margin:0;font-size:14px;letter-spacing:4px;color:rgba(234,242,255,.66)}
+.card{margin-top:30px;width:min(560px,94vw);padding:26px 22px;border-radius:24px;background:rgba(8,12,26,.66);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(16px);box-shadow:0 30px 80px -40px #000}
+.dot{width:12px;height:12px;border-radius:50%;margin:0 auto 14px;background:#22d3ee;box-shadow:0 0 0 0 rgba(34,211,238,.55);animation:pulse 1.6s infinite}
+.dot.off{background:#fbbf24;box-shadow:0 0 0 0 rgba(251,191,36,.5)}
+@keyframes pulse{70%{box-shadow:0 0 0 16px rgba(34,211,238,0)}100%{box-shadow:0 0 0 0 rgba(34,211,238,0)}}
+.msg{font-size:19px;font-weight:700;letter-spacing:1px}
+.sub{margin-top:9px;font-size:13px;line-height:1.8;color:rgba(234,242,255,.56);word-break:break-all}
+.acts{margin-top:18px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{padding:11px 22px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,.20);color:#eaf2ff;transition:.25s}
+.btn:hover{transform:translateY(-1px);border-color:#22d3ee}
+button.btn{background:rgba(255,255,255,.06);font-family:inherit;cursor:pointer}
+button.btn:disabled{opacity:.6}
+button.btn.p{background:linear-gradient(120deg,#0ea5e9,#22d3ee)}
+.btn.p{color:#04121e;background:linear-gradient(120deg,#0ea5e9,#22d3ee);border-color:transparent;box-shadow:0 14px 34px -14px rgba(14,165,233,.7)}
+.foot{margin-top:26px;font-size:12px;line-height:2;color:rgba(234,242,255,.40)}
+.foot b{color:rgba(234,242,255,.70);font-weight:600}
+@media (max-width:560px){h1{letter-spacing:3px}.card{padding:22px 16px;border-radius:20px}}
 </style></head><body>
-<div class="card">
- <div class="big">❤️21</div>
- <h1>有爱21 班级官网</h1>
- <p id="tip">正在检测官网通道…</p>
- <a id="go" class="btn" href="snapshot/">进入官网 →</a>
- <div id="alt">
-   <a id="snap" class="btn3" href="snapshot/">📴 看离线快照（照片可看可下载）</a><br>
-   <a class="btn2" href="status.html" target="_blank">网络进不去？看状态与其它入口</a>
- </div>
- <div id="url"></div>
- <div id="upd"></div>
-</div>
+<canvas id="gx"></canvas>
+<div class="neb"><i></i><i></i><i></i></div><div class="vig"></div>
+<main>
+<div class="brand">有爱<em>21</em> · CLASS 21</div>
+<h1>初一（21）班</h1>
+<p class="slogan">团结有爱 · 积极奋进 · 包容互助</p>
+<div class="card"><div class="dot" id="dot"></div><div class="msg" id="msg">正在连接班级电脑…</div>
+<div class="sub" id="sub">首次进入约需 3 秒</div><div class="acts" id="acts"></div></div>
+<div class="foot">永久入口 <b>lightning314.github.io/class21-site</b><br><span id="upd"></span></div>
+</main>
+<script src="galaxy.js"></script>
 <script>
-var LIVE = "https://been-trio-distinct-reduces.trycloudflare.com";
-var UPDATED = "2026-12-13T03:47:59.014Z";
-var SNAP = "snapshot/";
-if (!/^https:\/\/[a-z0-9.-]+/i.test(LIVE)) LIVE = "";
-function $(i) { return document.getElementById(i); }
-var go = $("go"), tip = $("tip"), urlBox = $("url"), alt = $("alt"), upd = $("upd");
-function ageMin() {
-  var t = Date.parse(UPDATED);
-  return isNaN(t) ? 9999 : (Date.now() - t) / 60000;
-}
-function fmt(s) {
-  var t = new Date(s);
-  return isNaN(t.getTime()) ? "" : t.toLocaleString();
-}
-function jump(u, msg) {
-  tip.textContent = msg;
-  if (u) { go.href = u; setTimeout(function () { location.href = u; }, 900); }
-}
-function fallback() {
-  if (ageMin() > 90) return jump(SNAP, "班级电脑还没开机，正在打开离线快照…");
-  tip.textContent = LIVE
-    ? "实时通道暂时没有响应。点下面的“进入官网”再试一次，或先看离线快照。"
-    : "班级电脑还没启动官网，请先看离线快照。";
-}
-function probe(u, ms) {
-  return new Promise(function (res) {
-    var settled = false;
-    function ok(v) { if (!settled) { settled = true; res(!!v); } }
-    setTimeout(function () { ok(false); }, ms || 6000);
-    try {
-      if (!u) return ok(false);
-      fetch(u + "/healthz?_=" + Date.now(), { cache: "no-store" })
-        .then(function (r) { ok(r && r.ok); })
-        .catch(function () { ok(false); });
-    } catch (e) { ok(false); }
-  });
-}
-function readTunnel() {
-  return new Promise(function (res) {
-    var settled = false;
-    function ok(v) { if (!settled) { settled = true; res(v || ""); } }
-    setTimeout(function () { ok(""); }, 4000);
-    try {
-      fetch("tunnel.json?_=" + Date.now(), { cache: "no-store" })
-        .then(function (r) { return r.json(); })
-        .then(function (d) { var u = String((d && d.url) || "").replace(/\/+$/, ""); ok(/^https:\/\/[a-z0-9.-]+/i.test(u) ? u : ""); })
-        .catch(function () { ok(""); });
-    } catch (e) { ok(""); }
-  });
-}
-go.href = LIVE || SNAP;
-go.textContent = LIVE ? "进入官网 →" : "打开离线快照 →";
-urlBox.textContent = LIVE || "实时通道：待班级电脑启动";
-upd.textContent = "入口更新于 " + fmt(UPDATED);
-alt.style.display = "block";
-if (!LIVE) { fallback(); } else {
-  var liveProbe = probe(LIVE, 6000);
-  var tunnel = readTunnel();
-  liveProbe.then(function (alive) {
-    if (alive) return jump(LIVE, "通道正常，正在进入官网…");
-    tunnel.then(function (nu) {
-      if (nu && nu !== LIVE) {
-        tip.textContent = "正在尝试新的通道…";
-        return probe(nu, 5000).then(function (ok2) {
-          if (ok2) { go.href = nu; urlBox.textContent = nu; return jump(nu, "已切换新通道，正在进入官网…"); }
-          fallback();
-        });
-      }
-      fallback();
-    });
-  });
-}
-</script>
-</body></html>
+(function(){
+ var D=document, P=function(s){return D.getElementById(s)};
+ var msg=P("msg"),sub=P("sub"),acts=P("acts"),dot=P("dot"),upd=P("upd");
+ var SCOPE=location.pathname.replace(/[^\/]*$/,"");
+ var busy=false;
+ if("serviceWorker" in navigator && location.protocol==="https:"){ try{ navigator.serviceWorker.register(SCOPE+"sw.js",{scope:SCOPE}); }catch(e){} }
+ function btn(href,txt,primary){ var a=D.createElement("a"); a.href=href; a.className=primary?"btn p":"btn"; a.textContent=txt; return a; }
+ function rbtn(txt,primary){ var b=D.createElement("button"); b.type="button"; b.className="btn rr" + (primary?" p":""); b.textContent=txt; return b; }
+ function clear(){ while(acts.firstChild) acts.removeChild(acts.firstChild); }
+ function wait_(t,s){ msg.textContent="正在连接班级电脑…"; dot.className="dot"; sub.textContent=s||"首次进入约需 3 秒"; }
+ function enter(u){ msg.textContent="班级官网已就绪，正在进入…"; sub.textContent=u; setTimeout(function(){ location.replace(u); },260); }
+ function out(j){ dot.className="dot off"; msg.textContent="官网暂时不在线"; sub.textContent="实时官网跑在班级电脑上：要电脑开着、且后台守护程序在运行才会在线。先看这份自动同步的相册，照片照样能下载。"; clear();
+  acts.appendChild(btn("snapshot/","📷 看离线相册",true)); acts.appendChild(rbtn("🔄 再试一次"));
+  upd.textContent = j && j.updated ? "通道最后在线 "+new Date(j.updated).toLocaleString("zh-CN") : "暂无通道记录"; }
+ function probe(u,ms){ return new Promise(function(res){ var done=false,l=D.createElement("link");
+  l.rel="preload"; l.as="script";
+  var t=setTimeout(function(){ if(!done){done=true;l.onload=l.onerror=null;res(false);} },ms);
+  l.onload=function(){ if(!done){done=true;clearTimeout(t);res(true);} };
+  l.onerror=function(){ if(!done){done=true;clearTimeout(t);res(false);} };
+  l.href=u+"/app.js?_="+(Date.now()); D.head.appendChild(l); }); }
+ async function check(){ if(busy) return; busy=true;
+  try{ var j=await fetch(SCOPE+"tunnel.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).catch(function(){return null;});
+   if(!j||!j.url){ out(null); return; }
+   upd.textContent="通道最后在线 "+(j.updated?new Date(j.updated).toLocaleString("zh-CN"):"未知");
+   wait_(); var ok=await probe(j.url,6500);
+   if(ok){ enter(j.url); } else { out(j); }
+  } finally { busy=false; } }
+ D.addEventListener("click",function(e){ var b=e.target.closest ? e.target.closest(".btn.rr") : null; if(!b) return; e.preventDefault(); if(b.disabled) return; b.disabled=true; b.textContent="🔄 连接中…"; setTimeout(function(){ b.disabled=false; b.textContent="🔄 再试一次"; },3500); check(); });
+ wait_(); check();
+ setInterval(function(){ if(!/不在线/.test(msg.textContent)) return; check(); },7000);
+})();
+</script></body></html>

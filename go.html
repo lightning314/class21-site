@@ -81,6 +81,6 @@ button.btn.p{background:linear-gradient(120deg,#0ea5e9,#22d3ee)}
   } finally { busy=false; } }
  D.addEventListener("click",function(e){ var b=e.target.closest ? e.target.closest(".btn.rr") : null; if(!b) return; e.preventDefault(); if(b.disabled) return; b.disabled=true; b.textContent="🔄 连接中…"; setTimeout(function(){ b.disabled=false; b.textContent="🔄 再试一次"; },3500); check(); });
  wait_(); check();
- setInterval(function(){ if(!/没开机/.test(msg.textContent)) return; check(); },7000);
+ setInterval(function(){ if(!/不在线/.test(msg.textContent)) return; check(); },7000);
 })();
 </script></body></html>
