@@ -66,6 +66,13 @@ button.btn.p{background:linear-gradient(120deg,#0ea5e9,#22d3ee)}
  function out(j){ dot.className="dot off"; msg.textContent="官网暂时不在线"; sub.textContent="实时官网跑在班级电脑上：要电脑开着、守护程序在跑、公网通道正常才会在线（有时只是公网通道被供应商临时限流，一般等几分钟会自动恢复，网址不变）。先看这份自动同步的相册，照片照样能下载。"; clear();
   acts.appendChild(btn("snapshot/","📷 看离线相册",true)); acts.appendChild(rbtn("🔄 再试一次"));
   upd.textContent = j && j.updated ? "通道最后在线 "+new Date(j.updated).toLocaleString("zh-CN") : "暂无通道记录"; }
+ function beacon(u,ms){ return new Promise(function(res){ var done=false;
+  var to=setTimeout(function(){ fin(false); },ms);
+  function fin(v){ if(done)return; done=true; clearTimeout(to); res(v); }
+  try{ fetch(u+"/beacon.js?_="+(Date.now()),{mode:"cors",cache:"no-store"}).then(function(r){
+   if(!r.ok){ fin(false); return; }
+   r.text().then(function(t){ fin(!!t&&t.indexOf("__y21hb")>=0); }).catch(function(){ fin(false); });
+  }).catch(function(){ fin(false); }); }catch(e){ fin(false); } }); }
  function probe(u,ms){ return new Promise(function(res){ var done=false,l=D.createElement("link");
   l.rel="preload"; l.as="script";
   var t=setTimeout(function(){ if(!done){done=true;l.onload=l.onerror=null;res(false);} },ms);
@@ -76,7 +83,7 @@ button.btn.p{background:linear-gradient(120deg,#0ea5e9,#22d3ee)}
   try{ var j=await fetch(SCOPE+"tunnel.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).catch(function(){return null;});
    if(!j||!j.url){ out(null); return; }
    upd.textContent="通道最后在线 "+(j.updated?new Date(j.updated).toLocaleString("zh-CN"):"未知");
-   wait_(); var ok=await probe(j.url,6500);
+   wait_(); var ok=(await beacon(j.url,12000))||(await probe(j.url,4500));
    if(ok){ enter(j.url); } else { out(j); }
   } finally { busy=false; } }
  D.addEventListener("click",function(e){ var b=e.target.closest ? e.target.closest(".btn.rr") : null; if(!b) return; e.preventDefault(); if(b.disabled) return; b.disabled=true; b.textContent="🔄 连接中…"; setTimeout(function(){ b.disabled=false; b.textContent="🔄 再试一次"; },3500); check(); });
