@@ -62,7 +62,8 @@ button.btn.p{background:linear-gradient(120deg,#0ea5e9,#22d3ee)}
  function rbtn(txt,primary){ var b=D.createElement("button"); b.type="button"; b.className="btn rr" + (primary?" p":""); b.textContent=txt; return b; }
  function clear(){ while(acts.firstChild) acts.removeChild(acts.firstChild); }
  function wait_(t,s){ msg.textContent="正在连接班级电脑…"; dot.className="dot"; sub.textContent=s||"首次进入约需 3 秒"; }
- function enter(u){ msg.textContent="班级官网已就绪，正在进入…"; sub.textContent=u; setTimeout(function(){ location.replace(u); },260); }
+ function target(){ var m=location.search.match(/[?&]to=([a-z0-9_\/-]+)/i); var v=m?decodeURIComponent(m[1]):""; if(!v){ var h=String(location.hash||"").replace(/^#/,""); if(/^[a-z0-9_\/-]+$/i.test(h)) v=h; } if(!v) return ""; v=v.replace(/^[\/]+/,"").replace(/[\/]+$/,""); if(v==="home"||v==="index"||v==="html") return ""; return "/"+v; } var TO=target();
+ function enter(u){ u=String(u).replace(/[\/]+$/,""); msg.textContent="班级官网已就绪，正在进入…"; sub.textContent=u+TO; setTimeout(function(){ location.replace(u+TO); },260); }
  function out(j){ dot.className="dot off"; msg.textContent="官网暂时不在线"; sub.textContent="实时官网跑在班级电脑上：要电脑开着、守护程序在跑、公网通道正常才会在线（有时只是公网通道被供应商临时限流，一般等几分钟会自动恢复，网址不变）。先看这份自动同步的相册，照片照样能下载。"; clear();
   acts.appendChild(btn("snapshot/","📷 看离线相册",true)); acts.appendChild(rbtn("🔄 再试一次"));
   upd.textContent = j && j.updated ? "通道最后在线 "+new Date(j.updated).toLocaleString("zh-CN") : "暂无通道记录"; }
