@@ -38,7 +38,7 @@ fetch(base+"tunnel.json?_="+Date.now(),{cache:"no-store"}).then(function(r){retu
    m.innerHTML+="<br>状态正常，点下面按钮直接进入。";var g=D.getElementById("go");g.href=u;g.style.display="inline-block";
    setTimeout(function(){location.replace(u);},1200);
   }else{D.getElementById("d").className="dot bad";D.getElementById("t").innerHTML='<span class="dot bad"></span>通道暂时连不上';
-   m.innerHTML+="<br>可能原因：电脑关机或睡眠、守护程序被关闭、网络中断。在班级电脑上双击「4-保活守护.bat」即可恢复；也可先看离线相册。";}});
+   m.innerHTML+="<br>可能原因：班级电脑没开机或在睡眠、守护程序被关闭、网络中断，也可能是公网通道被供应商临时限流（这种情况通常等几分钟自动恢复，网址不变）。在班级电脑上双击「4-保活守护.bat」即可恢复；也可先看离线相册。";}});
 }).catch(function(){D.getElementById("d").className="dot bad";D.getElementById("t").textContent="读不到配置";});
 })();
 </script>
